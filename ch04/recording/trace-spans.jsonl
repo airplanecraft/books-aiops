@@ -1,0 +1,2 @@
+{"name": "validate", "trace_id": "d647906cb6c473f873d62f1c398850a1", "span_id": "bde8050dff966ca3", "parent": "da5c54e5bc46a2d5", "begin_ns": 1798013055810328000, "end_ns": 1798013055810348000}
+{"name": "order", "trace_id": "d647906cb6c473f873d62f1c398850a1", "span_id": "da5c54e5bc46a2d5", "parent": null, "begin_ns": 1798013055810231000, "end_ns": 1798013055810468000}

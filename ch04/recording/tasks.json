@@ -1,0 +1,27 @@
+[
+  {
+    "task": "join",
+    "event": "start",
+    "ms": 0.038
+  },
+  {
+    "task": "inventory",
+    "event": "start",
+    "ms": 0.092
+  },
+  {
+    "task": "address",
+    "event": "start",
+    "ms": 0.111
+  },
+  {
+    "task": "inventory",
+    "event": "end",
+    "ms": 16.175
+  },
+  {
+    "task": "join",
+    "event": "end",
+    "ms": 40.592
+  }
+]

@@ -7,11 +7,27 @@ import platform
 import shutil
 import sys
 from pathlib import Path
+from continuity import begin, inventory, record
 from common import ACTIVE, current, import_records, invoke, locate, make_run, require, status
 
 
 def main() -> None:
     require(Path.cwd() == Path(__file__).resolve().parent, "Change to the lab root first.")
+    arguments = sys.argv[1:]
+    if arguments == ["status", "--mine"]:
+        inventory()
+        return
+    if arguments == ["wheels"]:
+        import subprocess
+        subprocess.run([sys.executable, "-m", "pip", "download", "--only-binary=:all:",
+                        "-d", "wheels", "-r", "full.lock"], check=True)
+        return
+    if arguments and arguments[0] not in ("doctor", "status", "test", "finish", "first", "start", "-h", "--help"):
+        folder = current()
+        number = (folder / "chapter.txt").read_text().strip()
+        if int(number) >= 4:
+            invoke(folder, f"ch{number}/cli.py", *arguments)
+            return
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name in ("doctor", "status", "finish", "test", "load", "sli", "serve", "metrics", "traffic"):
@@ -19,7 +35,7 @@ def main() -> None:
     commands.add_parser("offline").add_argument("kind", choices=["metrics"])
     commands.add_parser("first").add_argument("order", choices=["O-17", "O-42", "O-83"])
     start = commands.add_parser("start")
-    start.add_argument("chapter", choices=["02", "03"])
+    start.add_argument("chapter", choices=[f"{i:02d}" for i in range(2, 15)])
     start.add_argument("--from", dest="source")
     args = parser.parse_args()
     action = args.command
@@ -38,7 +54,9 @@ def main() -> None:
         print(f"Records: work/{folder.name}/requests.jsonl")
         return
     if action == "start":
-        if args.chapter == "02":
+        if int(args.chapter) >= 4:
+            begin(args.chapter, args.source)
+        elif args.chapter == "02":
             source = locate(args.source) if args.source else Path("fixtures/snapshot")
             if args.source:
                 require((source / "chapter.txt").read_text() == "01", "Use a chapter 1 run.")
@@ -62,8 +80,12 @@ def main() -> None:
     if action == "status":
         status(folder)
     elif action in ("test", "finish"):
+        if action == "finish":
+            (folder / "saved.txt").unlink(missing_ok=True)
+        require(any(Path("tests").glob(f"test_ch{chapter}*.py")), "No chapter tests.")
         invoke(folder, "-m", "unittest", "discover", "-s", "tests", "-p", f"test_ch{chapter}*.py")
         if action == "finish":
+            record(folder, chapter)
             (folder / "saved.txt").write_text(folder.name)
             print("Saved:", folder.name)
     elif chapter == "02" and action in ("load", "sli"):

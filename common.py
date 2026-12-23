@@ -75,7 +75,7 @@ def import_records(source: Path) -> None:
 
 
 def invoke(folder: Path, *args: str) -> None:
-    environment = dict(os.environ, OPS_RUN=str(folder.resolve()))
+    environment = dict(os.environ, OPS_RUN=str(folder.resolve()), PYTHONPATH=str(Path.cwd()))
     result = subprocess.run([sys.executable, *args], env=environment)
     if result.returncode:
         raise SystemExit(result.returncode)

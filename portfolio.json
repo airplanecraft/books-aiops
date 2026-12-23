@@ -1,0 +1,15 @@
+{
+  "02": [
+    "ch02/sli.py"
+  ],
+  "03": [
+    "instrumentation.py"
+  ],
+  "04": [
+    "timeline.txt",
+    "linked-http.json",
+    "linked-spans.jsonl",
+    "tasks.json",
+    "tasks-spans.jsonl"
+  ]
+}

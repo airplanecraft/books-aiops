@@ -1,0 +1,4 @@
+{"time": "2026-12-23T08:04:15.694578+00:00", "service": "orders", "version": "v1", "path": "/orders", "request_id": "r-A", "event": "accepted"}
+{"time": "2026-12-23T08:04:15.694807+00:00", "service": "orders", "version": "v1", "path": "/orders", "request_id": "r-B", "event": "accepted"}
+{"time": "2026-12-23T08:04:15.700095+00:00", "service": "orders", "version": "v1", "path": "/orders", "request_id": "r-B", "event": "replied"}
+{"time": "2026-12-23T08:04:15.724908+00:00", "service": "orders", "version": "v1", "path": "/orders", "request_id": "r-A", "event": "replied"}

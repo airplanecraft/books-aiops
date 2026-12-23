@@ -1,0 +1,3 @@
+{"name": "quote", "trace_id": "3a8e95f427cf02624996243404abd8c8", "span_id": "e263dc5ee3f76054", "parent": "fdc602670a692ab2", "begin_ns": 1798013056061808000, "end_ns": 1798013056061824000}
+{"name": "get-quote", "trace_id": "3a8e95f427cf02624996243404abd8c8", "span_id": "fdc602670a692ab2", "parent": "1e6226f680a324a8", "begin_ns": 1798013056061199000, "end_ns": 1798013056062177000}
+{"name": "order", "trace_id": "3a8e95f427cf02624996243404abd8c8", "span_id": "1e6226f680a324a8", "parent": null, "begin_ns": 1798013056061155000, "end_ns": 1798013056062233000}

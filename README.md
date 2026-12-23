@@ -50,3 +50,14 @@ The original examples are under the MIT license in LICENSE. The unmodified
 prometheus-client wheel in wheels retains its own license and metadata.
 
 See LICENSE for the MIT terms.
+
+## Continue with a single request
+
+Use Python 3.12. Run `python lab.py start 04` to practice with fresh inputs.
+To keep a previous chapter, first run `python lab.py finish`, then supply its
+printed ID, e.g. `python lab.py start 04 --from run-005`. Personal evidence
+is copied into project/ after a successful test if the chapter files exist.
+`python lab.py status --mine` lists both tested files and missing work.
+Chapter-specific commands run in the active chapter. See ch04/README.md for
+the offline installation and the local HTTP test. Chapter tags use ch01, ch02,
+and so on. Each tag is a snapshot of the code available at that point.

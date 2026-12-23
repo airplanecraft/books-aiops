@@ -1,0 +1,33 @@
+{
+  "received": null,
+  "downstream": "a80e209628578dc839cf2e53ed6a61ba",
+  "status": 200,
+  "window": {
+    "service": "orders",
+    "version": "v1",
+    "start": "2026-12-23T08:04:15.911899+00:00",
+    "end": "2026-12-23T08:04:15.925396+00:00",
+    "timezone": "UTC",
+    "responses": 1
+  },
+  "logs": [
+    {
+      "time": "2026-12-23T08:04:15.924131+00:00",
+      "service": "orders",
+      "version": "v1",
+      "path": "/orders",
+      "request_id": "r-http",
+      "event": "accepted",
+      "trace_id": "a284a3b936f045e8a400e673ef2348b8"
+    },
+    {
+      "time": "2026-12-23T08:04:15.925207+00:00",
+      "service": "orders",
+      "version": "v1",
+      "path": "/orders",
+      "request_id": "r-http",
+      "event": "replied",
+      "trace_id": "a284a3b936f045e8a400e673ef2348b8"
+    }
+  ]
+}
