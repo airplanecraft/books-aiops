@@ -1,0 +1,6 @@
+id,second,region,state,description
+R1,0,east,firing,15 waiting
+R2,4,east,firing,20 waiting
+R3,7,east,resolved,3 waiting
+R4,9,east,firing,18 waiting
+R5,9,west,firing,22 waiting

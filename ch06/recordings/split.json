@@ -1,0 +1,121 @@
+{
+  "split": {
+    "at": "2026-12-23T08:06:43.989758+00:00",
+    "alerts": [
+      {
+        "annotations": {},
+        "endsAt": "2026-12-23T08:07:55.977Z",
+        "fingerprint": "88df36f3780e3182",
+        "receivers": [
+          {
+            "name": "local"
+          }
+        ],
+        "startsAt": "2026-12-23T08:06:40.977Z",
+        "status": {
+          "inhibitedBy": [],
+          "mutedBy": [],
+          "silencedBy": [],
+          "state": "active"
+        },
+        "updatedAt": "2026-12-23T08:06:40.989Z",
+        "labels": {
+          "alertname": "Age",
+          "region": "east"
+        }
+      },
+      {
+        "annotations": {},
+        "endsAt": "2026-12-23T08:07:55.977Z",
+        "fingerprint": "cf75808123b08d9f",
+        "receivers": [
+          {
+            "name": "local"
+          }
+        ],
+        "startsAt": "2026-12-23T08:06:40.977Z",
+        "status": {
+          "inhibitedBy": [],
+          "mutedBy": [],
+          "silencedBy": [],
+          "state": "active"
+        },
+        "updatedAt": "2026-12-23T08:06:40.989Z",
+        "labels": {
+          "alertname": "Lag",
+          "region": "east"
+        }
+      }
+    ],
+    "deliveries": [
+      {
+        "received": "2026-12-23T08:06:42.043603+00:00",
+        "payload": {
+          "receiver": "local",
+          "status": "firing",
+          "alerts": [
+            {
+              "status": "firing",
+              "labels": {
+                "alertname": "Age",
+                "region": "east"
+              },
+              "annotations": {},
+              "startsAt": "2026-12-23T08:06:40.977719Z",
+              "endsAt": "0001-01-01T00:00:00Z",
+              "generatorURL": "",
+              "fingerprint": "88df36f3780e3182"
+            }
+          ],
+          "groupLabels": {
+            "alertname": "Age",
+            "region": "east"
+          },
+          "commonLabels": {
+            "alertname": "Age",
+            "region": "east"
+          },
+          "commonAnnotations": {},
+          "externalURL": "http://d44843a5a44e:9093",
+          "version": "4",
+          "groupKey": "{}:{alertname=\"Age\", region=\"east\"}",
+          "truncatedAlerts": 0
+        }
+      },
+      {
+        "received": "2026-12-23T08:06:42.045707+00:00",
+        "payload": {
+          "receiver": "local",
+          "status": "firing",
+          "alerts": [
+            {
+              "status": "firing",
+              "labels": {
+                "alertname": "Lag",
+                "region": "east"
+              },
+              "annotations": {},
+              "startsAt": "2026-12-23T08:06:40.977694Z",
+              "endsAt": "0001-01-01T00:00:00Z",
+              "generatorURL": "",
+              "fingerprint": "cf75808123b08d9f"
+            }
+          ],
+          "groupLabels": {
+            "alertname": "Lag",
+            "region": "east"
+          },
+          "commonLabels": {
+            "alertname": "Lag",
+            "region": "east"
+          },
+          "commonAnnotations": {},
+          "externalURL": "http://d44843a5a44e:9093",
+          "version": "4",
+          "groupKey": "{}:{alertname=\"Lag\", region=\"east\"}",
+          "truncatedAlerts": 0
+        }
+      }
+    ]
+  }
+}

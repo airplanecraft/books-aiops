@@ -1,0 +1,9 @@
+groups:
+  - name: queue
+    rules:
+      - alert: Backlog
+        expr: queue_depth > 10
+        for: 4s
+      - alert: BacklogSlow
+        expr: queue_depth > 10
+        for: 8s

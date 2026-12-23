@@ -70,3 +70,10 @@ native wheels must match the operating system, architecture and Python version.
 Use `python lab.py start 05`, `python lab.py series`, then
 `python lab.py detect compare`. Inspect the validation and test splits before
 choosing a detector. Save your detections with `python lab.py finish`.
+
+## Alert correlation
+
+Run `python lab.py start 06` with the optional previous ID. Run
+`python lab.py alerts`, `python lab.py episodes` and `python lab.py correlate`.
+The default replay uses real Prometheus and Alertmanager recordings.
+See ch06/README.md for the isolated live lab and the correlation contract.

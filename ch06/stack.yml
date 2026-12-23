@@ -1,0 +1,18 @@
+services:
+  receiver:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes: [".:/app:ro"]
+    command: ["python", "-B", "receiver.py"]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    volumes:
+      - "./prometheus.yml:/etc/prometheus/prometheus.yml:ro"
+      - "./rules.yml:/etc/prometheus/rules.yml:ro"
+  manager:
+    image: prom/alertmanager:v0.28.1
+    command: ["--config.file=/etc/alertmanager/config.yml", "--cluster.listen-address="]
+    volumes: ["./manager.yml:/etc/alertmanager/config.yml:ro"]
+networks:
+  default:
+    internal: true

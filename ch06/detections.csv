@@ -1,0 +1,5 @@
+minute,service,region,method,score,threshold,status
+8,queue,east,forest_three,0.71,0.6,alert
+9,queue,east,forest_three,0.75,0.6,alert
+10,queue,east,forest_three,0.52,0.6,normal
+11,queue,east,forest_three,0.77,0.6,alert

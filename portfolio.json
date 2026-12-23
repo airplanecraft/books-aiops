@@ -15,5 +15,9 @@
   "05": [
     "ch05/detect.py",
     "detections.csv"
+  ],
+  "06": [
+    "ch06/events.py",
+    "correlation-rule.json"
   ]
 }

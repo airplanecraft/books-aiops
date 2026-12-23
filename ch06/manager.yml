@@ -1,0 +1,15 @@
+route:
+  receiver: local
+  group_by: [region]
+  group_wait: 1s
+  group_interval: 1s
+  repeat_interval: 5s
+receivers:
+  - name: local
+    webhook_configs:
+      - url: http://receiver:8080/notify
+        send_resolved: true
+inhibit_rules:
+  - source_matchers: ['alertname="BrokerDown"']
+    target_matchers: ['alertname="Retry"']
+    equal: [region]
