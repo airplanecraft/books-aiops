@@ -23,3 +23,5 @@ with TemporaryDirectory() as tmp:
     print(apply(db, new["id"], allowed, lambda: 103))
     assert state(db)["writes"] == 1
     db.close()
+
+# The policy requires the boolean True. An integer 1 is not a readiness observation.

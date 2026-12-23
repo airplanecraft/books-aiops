@@ -20,3 +20,5 @@ def remove_refusal_check(original, destination):
 
 if __name__ == "__main__":
     remove_refusal_check(Path(sys.argv[1]), Path(sys.argv[2]))
+
+# Both cases use R0. Pair the incident name with the evidence ID before citing a reading.

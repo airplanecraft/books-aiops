@@ -14,3 +14,5 @@ assert healthy(actual, expected, 200)
 actual["lines"] = [550, 450]
 assert not healthy(actual, expected, 200)
 print("Reordered receipt rejected despite matching total.")
+
+# Sorting [400, 600] still differs from [450, 550]. Only a permutation defeats the sorted check.

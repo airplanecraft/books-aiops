@@ -64,6 +64,12 @@ python -c "import sys,sklearn; print(sys.executable,sklearn.__file__)"
 python opspilot.pyz doctor
 ```
 
+```powershell
+function desk {
+    .\.venv\Scripts\python.exe opspilot.pyz --db desk-review.sqlite @args
+}
+```
+
 ```sh
 desk() { python opspilot.pyz --db desk-review.sqlite "$@"; }
 desk import desk.json
