@@ -37,7 +37,7 @@ def record(folder: Path, number: str) -> None:
     destination = Path("project") / number
     if not files:
         return
-    sources = [Path(item) if item.startswith(f"ch{number}/") else folder / item for item in files]
+    sources = [Path(item) if item.startswith((f"ch{number}/", "tests/")) else folder / item for item in files]
     missing = [str(file) for file in sources if not file.is_file()]
     if missing:
         print("Practice only. Missing personal files:", ", ".join(missing))

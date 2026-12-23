@@ -108,3 +108,22 @@ Run `python lab.py save-tools` before finishing.
 Run `python lab.py start 11` and follow ch11/README.md. This transaction
 changes a local SQLite route only. Compare a rejected plan and a newly
 approved one. Inspect the ledger after retrying a lost response.
+
+## Recovery and transfer
+
+In chapter 12 compare a correct total with a wrong item, then verify a
+streak of healthy windows. Run `python lab.py status --mine` to see which
+earlier chapters are missing. Complete the chapter exercises first.
+Use `python lab.py wheels` while online on the target platform, then
+`python lab.py package --mine`. Copy the whole work/transfer-12 directory
+outside the source tree. In the copy, create a new Python 3.12 environment,
+activate it and run:
+
+    python -m pip install --no-index --find-links wheels -r requirements.lock
+    python opspilot.pyz doctor
+    python opspilot.pyz --help
+
+Do not copy a virtual environment or reuse a previous database. The input
+files describe synthetic windows, not live services. The checker compares
+exercise evidence with local references. It does not authenticate an
+untrusted submission. Run only your own build and trusted example files.

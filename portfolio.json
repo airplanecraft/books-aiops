@@ -37,5 +37,9 @@
   "11": [
     "policy.py",
     "approval-ledger.json"
+  ],
+  "12": [
+    "ch12/recovery.py",
+    "tests/test_ch12_recovery.py"
   ]
 }

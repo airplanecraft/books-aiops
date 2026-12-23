@@ -17,6 +17,10 @@ def main() -> None:
     if arguments == ["status", "--mine"]:
         inventory()
         return
+    if arguments == ["package", "--mine"]:
+        from assemble import package
+        package(int((current() / "chapter.txt").read_text()))
+        return
     if arguments == ["wheels"]:
         import subprocess
         subprocess.run([sys.executable, "-m", "pip", "download", "--only-binary=:all:",
