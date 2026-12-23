@@ -77,3 +77,11 @@ Run `python lab.py start 06` with the optional previous ID. Run
 `python lab.py alerts`, `python lab.py episodes` and `python lab.py correlate`.
 The default replay uses real Prometheus and Alertmanager recordings.
 See ch06/README.md for the isolated live lab and the correlation contract.
+
+## Model triage
+
+The default path uses recorded responses and no API key. Run
+`python lab.py start 07`, `python lab.py preview`, `python lab.py ask --source replay`
+and `python lab.py verify`. Keep the rejected fields. Optional live inference
+uses only local qwen3:4b through gateway.py. Use only the bundled synthetic
+exercises. The manual cache and the response schema are in ch07/README.md.

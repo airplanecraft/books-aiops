@@ -19,5 +19,9 @@
   "06": [
     "ch06/events.py",
     "correlation-rule.json"
+  ],
+  "07": [
+    "ch07/triage.py",
+    "handoff.json"
   ]
 }

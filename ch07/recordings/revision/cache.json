@@ -1,0 +1,42 @@
+{
+  "request": {
+    "model": "qwen3:4b",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 768
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Return only JSON with keys observations, candidate, next_check. Copy the first and last evidence rows unchanged into observations. If cause is unknown, write \"unknown\". Give one human follow-up in next_check."
+      },
+      {
+        "role": "user",
+        "content": "{\"event\": \"cache-drill\", \"impact\": {\"affected_users\": 18, \"all_orders_blocked\": false, \"id\": \"I8\", \"regions\": [\"west\"], \"second\": 8}, \"rows\": [{\"id\": \"K4\", \"region\": \"west\", \"second\": 4, \"service\": \"cache\", \"version\": \"v3\"}, {\"id\": \"K8\", \"region\": \"west\", \"second\": 8, \"service\": \"cache\", \"version\": \"v3\"}], \"window\": [4, 8]}"
+      }
+    ],
+    "stream": false,
+    "format": "json",
+    "think": false
+  },
+  "content": "{\n  \"event\": \"cache-drill\",\n  \"impact\": {\n    \"affected_users\": 18,\n    \"all_orders_blocked\": false,\n    \"id\": \"I8\",\n    \"regions\": [\n      \"west\"\n    ],\n    \"second\": 8\n  },\n  \"rows\": [\n    {\n      \"id\": \"K4\",\n      \"region\": \"west\",\n      \"second\": 4,\n      \"service\": \"cache\",\n      \"version\": \"v3\"\n    },\n    {\n      \"id\": \"K8\",\n      \"region\": \"west\",\n     \": 8,  \":\n      \"service\\\": \\\"cache\\\",  \\\"version\\\": \\\"v3\\\":[\\\"K8\\\", \\\"K4\\\"]\"\n    }\n  ],\n  \"window\": [\n    4,\n    8\n  ]\n}",
+  "usage": {
+    "user": "local-reader",
+    "feature": "ch07-triage",
+    "request_id": "9d64a0094e364608a2ee7614667ecfd2",
+    "model": "qwen3:4b",
+    "source": "local",
+    "attempt": 3,
+    "recorded_at": "2026-12-23T08:13:11.177562+00:00",
+    "input_sha256": "09da1baa541de3f7bb3cd8c37ee03aceeaaf4dedb73bcdae6870a77f93da281c",
+    "input_tokens": 178,
+    "output_tokens": 177,
+    "cache_tokens": null,
+    "api_usd": 0,
+    "status": "ok",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "output_sha256": "4bc68034d3242cf3c72dd4a8186c638235ea873191d3b504b13762b833e5f2aa",
+    "duration_ms": 10555
+  }
+}

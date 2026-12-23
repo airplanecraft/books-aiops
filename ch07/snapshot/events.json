@@ -1,0 +1,33 @@
+[
+  {
+    "event_id": "E001",
+    "first_second": 0,
+    "raw_ids": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ]
+  },
+  {
+    "event_id": "E002",
+    "first_second": 2,
+    "raw_ids": [
+      "C1",
+      "C2"
+    ]
+  },
+  {
+    "event_id": "E003",
+    "first_second": 8,
+    "raw_ids": [
+      "W1"
+    ]
+  },
+  {
+    "event_id": "E004",
+    "first_second": 9,
+    "raw_ids": [
+      "V1"
+    ]
+  }
+]

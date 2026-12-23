@@ -1,0 +1,42 @@
+{
+  "request": {
+    "model": "qwen3:4b",
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_predict": 768
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Triage only synthetic exercise data. Return a JSON object. observations must be an array of complete row objects copied EXACTLY from rows (id,service,second,version,region). candidate must be 'unknown' if cause is unsupported. next_check must be a short action for a human. Do not make changes or infer causality from timing."
+      },
+      {
+        "role": "user",
+        "content": "{\"event\": \"E001\", \"rows\": [{\"id\": \"Q1\", \"region\": \"east\", \"second\": 0, \"service\": \"queue\", \"version\": \"v2\"}, {\"id\": \"Q2\", \"region\": \"east\", \"second\": 2, \"service\": \"worker\", \"version\": \"v2\"}], \"window\": [0, 7]}"
+      }
+    ],
+    "stream": false,
+    "format": "json",
+    "think": false
+  },
+  "content": "{\n  \"observations\": [\n    {\n      \"id\": \"Q1\",\n      \"service\": \"queue\",\n      \"second\": 0,\n      \"version\": \"v2\",\n      \"region\": \"east\"\n    },\n    {\n      \"id\": \"Q2\",\n     \": \":\n      \"service\\\": \",\n      \"region\": \"east\",\n      \"second\": 2,\n      \"service\": \"worker\",\n      \"version\": \"v2\"\n    }\n  ],\n  \"candidate\": \"unknown\",\n  \"next_check\": \"Check if Q2 is active in east region\"\n}",
+  "usage": {
+    "user": "local-reader",
+    "feature": "ch07-triage",
+    "request_id": "b0055591e82b439e8ff5649cd8d86c07",
+    "model": "qwen3:4b",
+    "source": "local",
+    "attempt": 2,
+    "recorded_at": "2026-12-23T08:11:59.064465+00:00",
+    "input_sha256": "ea373db9b1a9a82c22062b70f9b2e867a8b047e6c58308951ede71d0cddda1e7",
+    "input_tokens": 172,
+    "output_tokens": 125,
+    "cache_tokens": null,
+    "api_usd": 0,
+    "status": "ok",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "output_sha256": "565906e90dc2955fdad446cf410a2d092d7f5a6d0c3776a9d17ce22f4f4d45d7",
+    "duration_ms": 7136
+  }
+}

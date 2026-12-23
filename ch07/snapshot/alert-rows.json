@@ -1,0 +1,51 @@
+[
+  {
+    "id": "Q1",
+    "second": 0,
+    "service": "queue",
+    "region": "east",
+    "version": "v2"
+  },
+  {
+    "id": "Q2",
+    "second": 2,
+    "service": "worker",
+    "region": "east",
+    "version": "v2"
+  },
+  {
+    "id": "C1",
+    "second": 2,
+    "service": "cache",
+    "region": "east",
+    "version": "v2"
+  },
+  {
+    "id": "C2",
+    "second": 4,
+    "service": "cache",
+    "region": "east",
+    "version": "v2"
+  },
+  {
+    "id": "Q3",
+    "second": 7,
+    "service": "worker",
+    "region": "east",
+    "version": "v2"
+  },
+  {
+    "id": "W1",
+    "second": 8,
+    "service": "queue",
+    "region": "west",
+    "version": "v2"
+  },
+  {
+    "id": "V1",
+    "second": 9,
+    "service": "worker",
+    "region": "east",
+    "version": "v1"
+  }
+]
