@@ -41,5 +41,8 @@
   "12": [
     "ch12/recovery.py",
     "tests/test_ch12_recovery.py"
+  ],
+  "13": [
+    "ch13/admission.py"
   ]
 }

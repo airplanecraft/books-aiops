@@ -127,3 +127,11 @@ Do not copy a virtual environment or reuse a previous database. The input
 files describe synthetic windows, not live services. The checker compares
 exercise evidence with local references. It does not authenticate an
 untrusted submission. Run only your own build and trusted example files.
+
+## Paired evaluation
+
+In chapter 13 run the comparison and freeze the tested decision rule
+before opening the held-out cases. See ch13/README.md. After finishing,
+package again. Use work/transfer-13 in a fresh sibling folder named
+transfer. Keep the earlier folder separately. Repeat the offline setup above.
+The evaluation replays fixed choices. It cannot measure live model benefit.
