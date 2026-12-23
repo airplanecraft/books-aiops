@@ -29,5 +29,9 @@
   ],
   "09": [
     "judgment.jsonl"
+  ],
+  "10": [
+    "tools.py",
+    "investigations.jsonl"
   ]
 }

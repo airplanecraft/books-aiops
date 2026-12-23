@@ -86,3 +86,19 @@ The default path uses recorded responses and no API key. Run
 and `python lab.py verify`. Keep the rejected fields. Optional live inference
 uses only local qwen3:4b through gateway.py. Use only the bundled synthetic
 exercises. The manual cache and the response schema are in ch07/README.md.
+
+## Delivery and diagnosis
+
+Start 08 before running `python lab.py repo init`. This exercise uses a
+disposable Git repository. Check the contract on both versions before
+routing any probes. Close the processes with `python lab.py pair down`.
+In 09 compare amber and blue. Record a prediction, recommendation and
+judgment for each case. Run `python lab.py case close` after each one.
+
+## Investigation
+
+In 10 compare `python lab.py investigate --source manual` with
+`python lab.py investigate --source replay --case failure` and
+`python lab.py investigate --source replay`. The two recordings have
+different sets of eligible proposals. See ch10/README.md for details.
+Run `python lab.py save-tools` before finishing.

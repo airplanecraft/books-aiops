@@ -42,6 +42,14 @@ def record(folder: Path, number: str) -> None:
     if missing:
         print("Practice only. Missing personal files:", ", ".join(missing))
         return
+    if number == "09":
+        cases = {}
+        for line in (folder / "judgment.jsonl").read_text().splitlines():
+            row = json.loads(line)
+            cases.setdefault(row["case"], set()).add(row["stage"])
+        complete = {case.split("-")[-1] for case, stages in cases.items()
+                    if {"predict", "recommend", "judge"} <= stages}
+        require({"amber", "blue"} <= complete, "Complete both judgment trails before saving.")
     destination.mkdir(parents=True, exist_ok=True)
     entries = {}
     for source in sources:
