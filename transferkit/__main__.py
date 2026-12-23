@@ -46,7 +46,9 @@ def run(db, args, origin):
     if records[0]["origin"] != origin:
         raise ValueError("Use a fresh database for a new build.")
     if args.action == "status":
-        print(case["incident"], values["route"], "writes", values["writes"], origin)
+        print(case["incident"], values["route"], "writes", values["writes"],
+              "generation", values["generation"], "version", values["version"],
+              "ready", values["ready"], "allowed_target", "S", origin)
     elif args.action == "history":
         for row in records:
             print(row)
