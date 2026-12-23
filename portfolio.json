@@ -11,5 +11,9 @@
     "linked-spans.jsonl",
     "tasks.json",
     "tasks-spans.jsonl"
+  ],
+  "05": [
+    "ch05/detect.py",
+    "detections.csv"
   ]
 }

@@ -61,3 +61,12 @@ is copied into project/ after a successful test if the chapter files exist.
 Chapter-specific commands run in the active chapter. See ch04/README.md for
 the offline installation and the local HTTP test. Chapter tags use ch01, ch02,
 and so on. Each tag is a snapshot of the code available at that point.
+
+## Detector lab
+
+Run `python lab.py wheels` while online. See ch05/README.md to install from
+your local wheels directory. Keep this directory for the transfer test. The
+native wheels must match the operating system, architecture and Python version.
+Use `python lab.py start 05`, `python lab.py series`, then
+`python lab.py detect compare`. Inspect the validation and test splits before
+choosing a detector. Save your detections with `python lab.py finish`.
