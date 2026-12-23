@@ -37,6 +37,10 @@ python lab.py rollback
 python lab.py evidence
 ```
 
+```sh
+python lab.py judge "O-17 improved after rollback."
+```
+
 ## 9.3
 
 ```sh
