@@ -1,0 +1,126 @@
+{
+  "idle": {
+    "end": 1798011282.864898,
+    "observations": [
+      {
+        "query": "up{job=\"orders\"}",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "slow:8010",
+              "job": "orders",
+              "service": "orders"
+            },
+            "value": [
+              1798011282.865,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "fast:8010",
+              "job": "orders",
+              "service": "orders"
+            },
+            "value": [
+              1798011282.865,
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "query": "sum(rate(ops_requests_total{result=\"error\"}[30s]))",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1798011282.865,
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "query": "sum(rate(ops_requests_total[30s]))",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1798011282.865,
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "query": "sum(rate(ops_requests_total{job=\"missing\"}[30s]))",
+        "result": []
+      }
+    ]
+  },
+  "success": {
+    "end": 1798011290.0137558,
+    "observations": [
+      {
+        "query": "up{job=\"orders\"}",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "slow:8010",
+              "job": "orders",
+              "service": "orders"
+            },
+            "value": [
+              1798011290.014,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "fast:8010",
+              "job": "orders",
+              "service": "orders"
+            },
+            "value": [
+              1798011290.014,
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "query": "sum(rate(ops_requests_total{result=\"error\"}[30s]))",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1798011290.014,
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "query": "sum(rate(ops_requests_total[30s]))",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1798011290.014,
+              "0.24057738611251991"
+            ]
+          }
+        ]
+      },
+      {
+        "query": "sum(rate(ops_requests_total{job=\"missing\"}[30s]))",
+        "result": []
+      }
+    ]
+  }
+}

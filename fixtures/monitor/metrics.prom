@@ -1,0 +1,21 @@
+# HELP ops_requests_total Completed work requests.
+# TYPE ops_requests_total counter
+ops_requests_total{result="ok"} 8.0
+ops_requests_total{result="error"} 2.0
+# HELP ops_requests_created Completed work requests.
+# TYPE ops_requests_created gauge
+ops_requests_created{result="ok"} 1.798010684965109e+09
+ops_requests_created{result="error"} 1.798010684965118e+09
+# HELP ops_request_duration_seconds Work time before reply.
+# TYPE ops_request_duration_seconds histogram
+ops_request_duration_seconds_bucket{le="0.005"} 8.0
+ops_request_duration_seconds_bucket{le="0.01"} 8.0
+ops_request_duration_seconds_bucket{le="0.025"} 10.0
+ops_request_duration_seconds_bucket{le="0.05"} 10.0
+ops_request_duration_seconds_bucket{le="0.1"} 10.0
+ops_request_duration_seconds_bucket{le="+Inf"} 10.0
+ops_request_duration_seconds_count 10.0
+ops_request_duration_seconds_sum 0.07377495884429663
+# HELP ops_request_duration_seconds_created Work time before reply.
+# TYPE ops_request_duration_seconds_created gauge
+ops_request_duration_seconds_created 1.798010684965077e+09

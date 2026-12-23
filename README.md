@@ -25,5 +25,28 @@ Use the actual folder ID in place of run-003. Keep the original records intact.
 For an independent start, use python lab.py start 02 without --from.
 These are deterministic teaching inputs, not production timing measurements.
 
+## Monitoring
+
+    python lab.py start 03
+    python -m pip install --no-index --find-links wheels -r requirements.lock
+    python lab.py offline metrics
+
+For fresh local data run python lab.py serve and leave it running.
+In a second terminal, activate the same environment, then run python lab.py load
+and python lab.py metrics. Stop the foreground server with Ctrl+C.
+The optional two-worker lab needs Docker with Compose.
+
+    docker compose -f monitor.yml up -d --wait
+    python lab.py traffic
+    docker compose -f monitor.yml down
+
+Keep the stack running while inspecting Prometheus on port 18909 and Grafana
+on 18300. Use only on a private local machine. Anonymous editing is enabled.
+Keep the loopback bindings. Shut down the stack when finished. Each chapter
+has its own README. Reference exercises are under solutions. Run the full
+test suite after dependency installation with python -m unittest discover -s tests.
+
+The original examples are under the MIT license in LICENSE. The unmodified
+prometheus-client wheel in wheels retains its own license and metadata.
 
 See LICENSE for the MIT terms.

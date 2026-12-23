@@ -1,0 +1,344 @@
+{
+  "time": 1798011005.022462,
+  "queries": [
+    {
+      "query": "sum by (service) (rate(ops_requests_total[30s]))",
+      "result": [
+        {
+          "metric": {
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "2.3997920313567493"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "sum by (service) (rate(ops_requests_total{result=\"error\"}[30s]))",
+      "result": [
+        {
+          "metric": {
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "0.39999200415975683"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "sum by (service) (rate(ops_requests_total{result=\"error\"}[30s])) / sum by (service) (rate(ops_requests_total[30s]))",
+      "result": [
+        {
+          "metric": {
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "0.16667777829632047"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "histogram_quantile(0.95, sum by (le, service) (rate(ops_request_duration_seconds_bucket[30s])))",
+      "result": [
+        {
+          "metric": {
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "0.020500299994000118"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "sum by (le, service) (rate(ops_request_duration_seconds_bucket[30s]))",
+      "result": [
+        {
+          "metric": {
+            "le": "0.005",
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "1.9998000271969925"
+          ]
+        },
+        {
+          "metric": {
+            "le": "0.01",
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "1.9998000271969925"
+          ]
+        },
+        {
+          "metric": {
+            "le": "0.025",
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "2.3997920313567493"
+          ]
+        },
+        {
+          "metric": {
+            "le": "0.05",
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "2.3997920313567493"
+          ]
+        },
+        {
+          "metric": {
+            "le": "0.1",
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "2.3997920313567493"
+          ]
+        },
+        {
+          "metric": {
+            "le": "+Inf",
+            "service": "orders"
+          },
+          "value": [
+            1798011005.022,
+            "2.3997920313567493"
+          ]
+        }
+      ]
+    },
+    {
+      "query": "ops_requests_total[30s]",
+      "result": [
+        {
+          "metric": {
+            "__name__": "ops_requests_total",
+            "instance": "fast:8010",
+            "job": "orders",
+            "result": "error",
+            "service": "orders"
+          },
+          "values": [
+            [
+              1798010976.034,
+              "7"
+            ],
+            [
+              1798010981.034,
+              "8"
+            ],
+            [
+              1798010986.033,
+              "9"
+            ],
+            [
+              1798010991.033,
+              "10"
+            ],
+            [
+              1798010996.037,
+              "11"
+            ],
+            [
+              1798011001.037,
+              "12"
+            ]
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "ops_requests_total",
+            "instance": "fast:8010",
+            "job": "orders",
+            "result": "ok",
+            "service": "orders"
+          },
+          "values": [
+            [
+              1798010976.034,
+              "63"
+            ],
+            [
+              1798010981.034,
+              "72"
+            ],
+            [
+              1798010986.033,
+              "81"
+            ],
+            [
+              1798010991.033,
+              "90"
+            ],
+            [
+              1798010996.037,
+              "99"
+            ],
+            [
+              1798011001.037,
+              "108"
+            ]
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "ops_requests_total",
+            "instance": "slow:8010",
+            "job": "orders",
+            "result": "error",
+            "service": "orders"
+          },
+          "values": [
+            [
+              1798010979.806,
+              "7"
+            ],
+            [
+              1798010984.798,
+              "8"
+            ],
+            [
+              1798010989.798,
+              "9"
+            ],
+            [
+              1798010994.799,
+              "10"
+            ],
+            [
+              1798010999.801,
+              "11"
+            ],
+            [
+              1798011004.804,
+              "12"
+            ]
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "ops_requests_total",
+            "instance": "slow:8010",
+            "job": "orders",
+            "result": "ok",
+            "service": "orders"
+          },
+          "values": [
+            [
+              1798010979.806,
+              "7"
+            ],
+            [
+              1798010984.798,
+              "8"
+            ],
+            [
+              1798010989.798,
+              "9"
+            ],
+            [
+              1798010994.799,
+              "10"
+            ],
+            [
+              1798010999.801,
+              "11"
+            ],
+            [
+              1798011004.804,
+              "12"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "query": "ops_request_duration_seconds_count[30s]",
+      "result": [
+        {
+          "metric": {
+            "__name__": "ops_request_duration_seconds_count",
+            "instance": "fast:8010",
+            "job": "orders",
+            "service": "orders"
+          },
+          "values": [
+            [
+              1798010976.034,
+              "70"
+            ],
+            [
+              1798010981.034,
+              "80"
+            ],
+            [
+              1798010986.033,
+              "90"
+            ],
+            [
+              1798010991.033,
+              "100"
+            ],
+            [
+              1798010996.037,
+              "110"
+            ],
+            [
+              1798011001.037,
+              "120"
+            ]
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "ops_request_duration_seconds_count",
+            "instance": "slow:8010",
+            "job": "orders",
+            "service": "orders"
+          },
+          "values": [
+            [
+              1798010979.806,
+              "14"
+            ],
+            [
+              1798010984.798,
+              "16"
+            ],
+            [
+              1798010989.798,
+              "18"
+            ],
+            [
+              1798010994.799,
+              "20"
+            ],
+            [
+              1798010999.801,
+              "22"
+            ],
+            [
+              1798011004.804,
+              "24"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
