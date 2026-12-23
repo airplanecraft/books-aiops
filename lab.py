@@ -1,0 +1,54 @@
+"""Run an isolated reliability experiment.
+Book: Chapter 1, section 1.3
+Run: python lab.py doctor
+"""
+import argparse
+import platform
+import shutil
+import sys
+from pathlib import Path
+from common import ACTIVE, current, import_records, invoke, locate, make_run, require, status
+
+
+def main() -> None:
+    require(Path.cwd() == Path(__file__).resolve().parent, "Change to the lab root first.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("doctor", "status", "finish", "test"):
+        commands.add_parser(name)
+    commands.add_parser("first").add_argument("order", choices=["O-17", "O-42", "O-83"])
+    args = parser.parse_args()
+    action = args.command
+    if action == "doctor":
+        print("Python", platform.python_version())
+        require(sys.version_info >= (3, 12), "Install Python 3.12 or later.")
+        for filename in ["ch01/intro.py", "common.py"]:
+            require(Path(filename).is_file(), "Extract the full ZIP first.")
+        print("Lab root OK")
+        return
+    if action == "first":
+        folder = make_run("01")
+        invoke(folder, "ch01/intro.py", args.order)
+        ACTIVE.write_text(folder.name)
+        print("Run:", folder.name)
+        print(f"Records: work/{folder.name}/requests.jsonl")
+        return
+    folder = current()
+    chapter = (folder / "chapter.txt").read_text()
+    if action == "status":
+        status(folder)
+    elif action in ("test", "finish"):
+        invoke(folder, "-m", "unittest", "discover", "-s", "tests", "-p", f"test_ch{chapter}*.py")
+        if action == "finish":
+            (folder / "saved.txt").write_text(folder.name)
+            print("Saved:", folder.name)
+    else:
+        parser.error("Check the current chapter with python lab.py status.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        if sys.argv[1:] != ["serve"]:
+            raise

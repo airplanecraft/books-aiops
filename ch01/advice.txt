@@ -1,0 +1,5 @@
+mode=replay
+source=human-authored teaching example
+order=O-42
+hypothesis=The database may be slow.
+next_check=Compare request-stage times before making a change.
