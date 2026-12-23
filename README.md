@@ -43,8 +43,9 @@ The optional two-worker lab needs Docker with Compose.
 Keep the stack running while inspecting Prometheus on port 18909 and Grafana
 on 18300. Use only on a private local machine. Anonymous editing is enabled.
 Keep the loopback bindings. Shut down the stack when finished. Each chapter
-has its own README. Reference exercises are under solutions. Run the full
-test suite after dependency installation with python -m unittest discover -s tests.
+has its own README. Reference exercises are under solutions. After completing each exercise, run
+`python lab.py test` in the active chapter, then `python lab.py finish`.
+Each chapter needs its own working directory and test environment.
 
 The original examples are under the MIT license in LICENSE. The unmodified
 prometheus-client wheel in wheels retains its own license and metadata.

@@ -23,7 +23,7 @@ def begin(number: str, origin: str | None) -> None:
     folder = make_run(number)
     if origin:
         copytree(earlier, folder / "previous",
-                 ignore=ignore_patterns("previous", ".git", ".venv", "__pycache__", "*.sock", "*.pid"))
+                 ignore=ignore_patterns("previous", ".git", ".venv", "__pycache__", "*.sock", "*.pid", "*.token", "pair.json"))
     (folder / "source.txt").write_text(origin or "snapshot")
     ACTIVE.write_text(folder.name)
     status(folder)
@@ -37,7 +37,7 @@ def record(folder: Path, number: str) -> None:
     destination = Path("project") / number
     if not files:
         return
-    sources = [Path(item) if item.startswith("ch") else folder / item for item in files]
+    sources = [Path(item) if item.startswith(f"ch{number}/") else folder / item for item in files]
     missing = [str(file) for file in sources if not file.is_file()]
     if missing:
         print("Practice only. Missing personal files:", ", ".join(missing))
@@ -47,7 +47,7 @@ def record(folder: Path, number: str) -> None:
     for source in sources:
         copyfile(source, destination / source.name)
         entries[source.name] = fingerprint(source)
-    manifest = dict(chapter=number, run=folder.name, files=entries, tests="passed")
+    manifest = dict(source="exercise", chapter=number, run=folder.name, files=entries, tests="passed")
     (destination / "origin.json").write_text(json.dumps(manifest, indent=2))
 
 
@@ -56,7 +56,7 @@ def inspect(number: str, files: list[str]) -> str:
     try:
         manifest = json.loads((root / "origin.json").read_text())
         name = manifest["run"]
-        if manifest["chapter"] != number or manifest["tests"] != "passed":
+        if manifest.get("source") != "exercise" or manifest["chapter"] != number or manifest["tests"] != "passed":
             return "unverified"
         source = locate(name)
         if (source / "chapter.txt").read_text().strip() != number:

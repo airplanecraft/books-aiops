@@ -23,5 +23,8 @@
   "07": [
     "ch07/triage.py",
     "handoff.json"
+  ],
+  "08": [
+    "contract.py"
   ]
 }
