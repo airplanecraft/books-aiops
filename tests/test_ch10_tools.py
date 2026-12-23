@@ -3,6 +3,7 @@ Book: Chapter 10, section 10.5
 Run: python -m unittest discover -s tests -p test_ch10_tools.py
 """
 import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -57,3 +58,9 @@ class ToolTests(unittest.TestCase):
                 changed.write_text(json.dumps(data))
                 with self.assertRaisesRegex(ValueError, "observation-mismatch"):
                     replay(ROWS, budget, GOAL, changed)
+
+
+    def test_solutions(self):
+        for file in ["solutions/ch10/ownership.py", "solutions/ch10/stops.py"]:
+            subprocess.run([sys.executable, file], cwd=CHAPTER.parent, check=True,
+                           capture_output=True, text=True)

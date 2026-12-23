@@ -79,6 +79,8 @@ def main() -> None:
     chapter = (folder / "chapter.txt").read_text()
     if action == "status":
         status(folder)
+        if chapter == "11":
+            invoke(folder, "ch11/cli.py", "status")
     elif action in ("test", "finish"):
         if action == "finish":
             (folder / "saved.txt").unlink(missing_ok=True)

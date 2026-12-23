@@ -102,3 +102,9 @@ In 10 compare `python lab.py investigate --source manual` with
 `python lab.py investigate --source replay`. The two recordings have
 different sets of eligible proposals. See ch10/README.md for details.
 Run `python lab.py save-tools` before finishing.
+
+## Approval control
+
+Run `python lab.py start 11` and follow ch11/README.md. This transaction
+changes a local SQLite route only. Compare a rejected plan and a newly
+approved one. Inspect the ledger after retrying a lost response.
