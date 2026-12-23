@@ -45,7 +45,9 @@ on 18300. Use only on a private local machine. Anonymous editing is enabled.
 Keep the loopback bindings. Shut down the stack when finished. Each chapter
 has its own README. Reference exercises are under solutions. After completing each exercise, run
 `python lab.py test` in the active chapter, then `python lab.py finish`.
-Each chapter needs its own working directory and test environment.
+Keep the original environment for chapters 1-14. Use a fresh environment
+for every portable copy. Find exact terminal blocks in chNN/COMMANDS.md.
+Read one block at a time, following the directory changes in the book.
 
 The original examples are under the MIT license in LICENSE. The unmodified
 prometheus-client wheel in wheels retains its own license and metadata.
