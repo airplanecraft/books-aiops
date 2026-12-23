@@ -91,6 +91,9 @@ def main() -> None:
         require(any(Path("tests").glob(f"test_ch{chapter}*.py")), "No chapter tests.")
         invoke(folder, "-m", "unittest", "discover", "-s", "tests", "-p", f"test_ch{chapter}*.py")
         if action == "finish":
+            if chapter == "14":
+                from ch14.receipt import complete
+                require(complete(folder), "Missing or changed handoff. Run lab.py handoff before finishing.")
             record(folder, chapter)
             (folder / "saved.txt").write_text(folder.name)
             print("Saved:", folder.name)
