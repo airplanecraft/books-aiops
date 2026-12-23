@@ -135,3 +135,16 @@ before opening the held-out cases. See ch13/README.md. After finishing,
 package again. Use work/transfer-13 in a fresh sibling folder named
 transfer. Keep the earlier folder separately. Repeat the offline setup above.
 The evaluation replays fixed choices. It cannot measure live model benefit.
+
+## Inventory capstone
+
+In the new transfer folder, use a separate stock.sqlite database.
+The application works offline, without model credentials. Return to the
+source root for chapter 14 and follow ch14/README.md to audit the handoff.
+Preserve the original observations. A second reader must make independent
+decisions for a human comparison. Report unavailable measurements as unknown.
+The local demonstration does not establish production reliability.
+
+Tags ch01 through ch14 are cumulative teaching checkpoints.
+Use the complete main snapshot for the printed book, including later
+cross-chapter fixes. Keep your work and project folders out of Git.
