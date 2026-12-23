@@ -14,9 +14,12 @@ def main() -> None:
     require(Path.cwd() == Path(__file__).resolve().parent, "Change to the lab root first.")
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("doctor", "status", "finish", "test"):
+    for name in ("doctor", "status", "finish", "test", "load", "sli"):
         commands.add_parser(name)
     commands.add_parser("first").add_argument("order", choices=["O-17", "O-42", "O-83"])
+    start = commands.add_parser("start")
+    start.add_argument("chapter", choices=["02"])
+    start.add_argument("--from", dest="source")
     args = parser.parse_args()
     action = args.command
     if action == "doctor":
@@ -33,6 +36,13 @@ def main() -> None:
         print("Run:", folder.name)
         print(f"Records: work/{folder.name}/requests.jsonl")
         return
+    if action == "start":
+        if args.chapter == "02":
+            source = locate(args.source) if args.source else Path("fixtures/snapshot")
+            if args.source:
+                require((source / "chapter.txt").read_text() == "01", "Use a chapter 1 run.")
+            import_records(source)
+        return
     folder = current()
     chapter = (folder / "chapter.txt").read_text()
     if action == "status":
@@ -42,6 +52,8 @@ def main() -> None:
         if action == "finish":
             (folder / "saved.txt").write_text(folder.name)
             print("Saved:", folder.name)
+    elif chapter == "02" and action in ("load", "sli"):
+        invoke(folder, "ch02/sli.py", action)
     else:
         parser.error("Check the current chapter with python lab.py status.")
 
